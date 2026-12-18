@@ -59,6 +59,8 @@ function overview() {
     kpi("Card paydowns (3 wks)", fmt0(pay3), D.unlinked(lo3) > 0 ? `+${fmt0(D.unlinked(lo3))} to cards without detail` : "counted once, not in spend")));
 
   const g = h("div", { class: "grid" }); page.append(g);
+  const rr = runRate();
+  balancesSection(g); billsSection(g, rr); runRateSection(g, rr);
 
   // month-to-date pace against a typical month (both lines are cumulative and grow)
   const pc = card({ title: "Month-to-date pace", span: 7, height: 320,

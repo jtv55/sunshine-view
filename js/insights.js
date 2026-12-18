@@ -13,7 +13,7 @@ function recurring() {
     if (!cad || !stable) continue;
     const lastAmt = ts[ts.length - 1].s, before = median(amts.slice(0, -1));
     if (D.asOf - ts[ts.length - 1].day > mg * 2.2 + 10) continue; // lapsed
-    out.push({ v, c: ts[0].c, g: ts[0].g, cad: cad[0], typ, annual: typ * cad[1], last: ts[ts.length - 1].day, n: ts.length, change: before ? (lastAmt - before) / before : 0, lastAmt });
+    out.push({ v, c: ts[0].c, g: ts[0].g, cad: cad[0], gap: Math.round(mg), typ, annual: typ * cad[1], last: ts[ts.length - 1].day, n: ts.length, change: before ? (lastAmt - before) / before : 0, lastAmt });
   }
   return out.sort((a, b) => b.annual - a.annual);
 }
